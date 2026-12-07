@@ -21,6 +21,8 @@ seqlocks for `jiffies` and `timekeeper`), configuration or statistics published 
 - **No tearing**: A reader only returns a value that was not modified while it was being copied.
 - **Fixed memory**: The value is stored inline as an array of 64-bit atomic words, with no dynamic
   allocation.
+- **Cache-line aligned**: The lock is aligned to 64 bytes. A value of up to 56 bytes shares one
+  cache line with the counter, so a read loads one line.
 
 ---
 
@@ -80,8 +82,11 @@ Point p = point.read(); // {3, 4} - never a mix like {1, 4}
 
 - **Exactly one writer.** Concurrent writers corrupt the sequence counter; protect `write` with a
   mutex if multiple producers are needed.
-- **`T` must be trivially copyable and default constructible.** The value is copied with `memcpy`;
-  types owning resources (`std::string`, `std::vector`, ...) are not allowed.
+- **`T` must be trivially copyable.** The value is copied with `memcpy` and `std::bit_cast`. Types
+  owning resources (`std::string`, `std::vector`, ...) are not allowed.
+- **The size of `T` must be a multiple of 8 bytes, with no padding.** The value is stored as whole
+  64-bit words. Padding bytes have indeterminate values, so a word copied from them would too. Add
+  explicit members to pad `T` if needed.
 - **Readers can starve.** Under a continuous stream of writes a reader may retry indefinitely.
 - **Readers busy-wait.** A reader spins while a write is in progress, so it suits short writes and
   small `T`.

@@ -5,17 +5,18 @@
 
 #include "spmc_seqlock.h"
 
+#include <cstdint>
 #include <iostream>
 
 using namespace cpp_knowledge_base::spmc_seqlock;
 
 int main()
 {
-    SpmcSeqLock<int> seq;
+    SpmcSeqLock<int64_t> seq;
     seq.write(1);
     seq.write(2);
     seq.write(3);
-    int value = seq.read();
+    int64_t value = seq.read();
 
     std::cout << "Read value: " << value << '\n';
 
