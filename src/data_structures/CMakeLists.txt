@@ -1,4 +1,5 @@
 add_subdirectory(fixed_ring_buffer)
 add_subdirectory(lru_cache)
 add_subdirectory(spmc_seqlock)
+add_subdirectory(spsc_ring)
 add_subdirectory(spsc_triple_buffer)
