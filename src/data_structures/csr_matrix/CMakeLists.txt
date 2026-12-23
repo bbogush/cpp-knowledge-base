@@ -1,0 +1,4 @@
+add_executable(csr_matrix csr_matrix.cpp)
+
+target_link_libraries(csr_matrix PRIVATE project_options)
+target_link_libraries(csr_matrix PRIVATE project_features)

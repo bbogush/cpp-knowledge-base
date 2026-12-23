@@ -1,3 +1,4 @@
+add_subdirectory(csr_matrix)
 add_subdirectory(fixed_ring_buffer)
 add_subdirectory(lru_cache)
 add_subdirectory(spmc_seqlock)
