@@ -9,3 +9,8 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(googletest)
 
 include(GoogleTest)
+
+# Discovery runs each test binary at build time, under Valgrind in the memcheck preset. Starting a
+# large binary under Valgrind can take more than the default 5 s on a busy machine. Pass this as
+# DISCOVERY_TIMEOUT to every gtest_discover_tests() call.
+set(TEST_DISCOVERY_TIMEOUT 10)
